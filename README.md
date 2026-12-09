@@ -29,7 +29,7 @@ I'm Haoran, a Data Science graduate from Boston University (B.S., minor in Busin
 I build things end to end — data pipelines, ML models, and the interfaces people use to read the results — and I prefer work that can be reproduced and checked.
 
 - **Looking for** — Applied AI / ML Engineering · Embodied AI & Robotics · Data / Analytics Engineering · entry-level Software Engineering
-- **Working on** — a PancakeSwap V3 LP monitor on BSC with exact on-chain math
+- **Working on** — [PoolAtlas](https://poolatlas.live/), a bilingual decision tool for comparing V3 liquidity ranges and estimated net returns
 - **Based in** — Boston, MA
 - **Off hours** — Trumpet, Grade 10 (Shanghai Conservatory of Music) · HiMCM Second Prize
 
@@ -44,11 +44,27 @@ I build things end to end — data pipelines, ML models, and the interfaces peop
 最近做过的事：在 BU Spark! 为借款人权益组织分析马萨诸塞州法院的医疗信贷催收记录；为一个 3D 建筑重建平台开发前端；在达闼机器人协助灵巧手团队做动作调试和硬件验证。
 
 - 求职方向：AI 应用与机器学习工程、具身智能与机器人、数据分析与分析工程、初级软件工程
-- 正在做：BSC 链上 PancakeSwap V3 流动性仓位监控（开发中）
+- 正在做：[PoolAtlas](https://poolatlas.live/)，用于比较 V3 流动性区间、预估净收益和持币结果的中英双语决策工具
 - 现居：波士顿
 - 课余：上海音乐学院小号十级；HiMCM 数学建模竞赛二等奖
 
 </details>
+
+## Featured project · PoolAtlas
+
+Should a liquidity provider open a position, how wide should the range be, and what might remain after costs? I built PoolAtlas to compare four range widths and show the result alongside simply holding the assets.
+
+| English homepage | 中文首页 |
+| --- | --- |
+| [![PoolAtlas English homepage](./assets/entries/poolatlas-home-en.png)](./assets/entries/poolatlas-home-en.png) | [![PoolAtlas 中文首页](./assets/entries/poolatlas-home-zh.png)](./assets/entries/poolatlas-home-zh.png) |
+
+首页支持中英文切换。选一个池子和本金，可以比较四档区间、查看扣费后预计到手多少，再决定是否开仓。
+
+[![PoolAtlas’s English walkthrough introduces pools, price ranges and trading fees](./assets/entries/poolatlas-intro.gif)](https://poolatlas.live/)
+
+[Open PoolAtlas](https://poolatlas.live/) · [Try the calculator](https://poolatlas.live/#/calc)
+
+Across 503 pool-days in a four-week holdout, my model beat a fixed-width strategy by 0.55 percentage points but trailed holding the assets. I kept the holding comparison visible and checked the position tracker’s settlements against a manual ledger for two real positions.
 
 ## 02 · Toolkit
 
