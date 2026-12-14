@@ -54,15 +54,26 @@ I build things end to end — data pipelines, ML models, and the interfaces peop
 
 Should a liquidity provider open a position, how wide should the range be, and what might remain after costs? I built PoolAtlas to compare four range widths and show the result alongside simply holding the assets.
 
-| English homepage | 中文首页 |
-| --- | --- |
-| [![PoolAtlas English homepage](./assets/entries/poolatlas-home-en.png)](./assets/entries/poolatlas-home-en.png) | [![PoolAtlas 中文首页](./assets/entries/poolatlas-home-zh.png)](./assets/entries/poolatlas-home-zh.png) |
+[![PoolAtlas homepage with the liquidity pool explorer and range calculator](./assets/entries/poolatlas-home-en.png)](https://poolatlas.live/)
+
+[Open PoolAtlas](https://poolatlas.live/) · [Try the calculator](https://poolatlas.live/#/calc) · [Check the latest update](https://poolatlas.live/#/overview)
+
+**How the data reaches the calculator**
+
+Each day, the pipeline checks new on-chain data against the previous batch before publishing it. If a check fails, the calculator keeps serving the last verified version. Rankings and backtests use separate historical snapshots.
+
+[![PoolAtlas architecture showing the daily data pipeline, version switch and read-only API](./assets/entries/poolatlas-architecture.png)](./assets/entries/poolatlas-architecture.png)
+
+[Download the interactive diagram](https://github.com/Willa1m/Willa1m/raw/refs/heads/main/assets/entries/poolatlas-architecture.html) · Open the HTML file in a browser.
+
+<details>
+<summary>Product walkthrough · 产品演示</summary>
 
 首页支持中英文切换。选一个池子和本金，可以比较四档区间、查看扣费后预计到手多少，再决定是否开仓。
 
 [![PoolAtlas’s English walkthrough introduces pools, price ranges and trading fees](./assets/entries/poolatlas-intro.gif)](https://poolatlas.live/)
 
-[Open PoolAtlas](https://poolatlas.live/) · [Try the calculator](https://poolatlas.live/#/calc)
+</details>
 
 Across 503 pool-days in a four-week holdout, my model beat a fixed-width strategy by 0.55 percentage points but trailed holding the assets. I kept the holding comparison visible and checked the position tracker’s settlements against a manual ledger for two real positions.
 
