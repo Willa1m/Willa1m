@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoolAtlas · How a decision reaches the leaderboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff6f8;color:#0b2945;font:17px/1.45 "Segoe UI",sans-serif}main{max-width:1160px;margin:auto;padding:40px;background:radial-gradient(ellipse at top right,#cee7ee,transparent 48%),#f5f9fa}header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}strong,h1,h2,b{font-family:Georgia,serif}strong{font-size:26px}strong:before{content:"✦";display:inline-grid;place-items:center;background:#0b2945;color:white;width:36px;height:36px;border-radius:50%;margin-right:10px}h1{font-size:clamp(32px,4vw,48px);line-height:1.13;margin:28px 0 30px;letter-spacing:-1px}nav,section{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}button,article{background:white;border:1px solid #c8dbe3;color:inherit;text-align:left;border-radius:16px;font:inherit;padding:21px;box-shadow:0 6px 14px #11354a09}button{cursor:pointer}button:hover,button:focus-visible{outline:2px solid #087899}button[aria-pressed=true]{background:#0b304e;color:white;border-color:#0b304e}span,small{font-size:14px;letter-spacing:1.2px;text-transform:uppercase;font-weight:650;color:#096b85}button[aria-pressed=true] span{color:#9de2ef}b{display:block;font-size:24px;margin:10px 0 6px}section{grid-template-columns:1fr 1fr;margin:22px 0}article{border-left:5px solid #047e9e}article+article{border-left-color:#274661}h2{margin:0 0 6px;font-size:25px}p{margin:0}aside{border-top:1px solid #b6ccd4;padding:18px 0;min-height:108px}aside p{margin-top:4px}footer{font-size:15px;color:#38526b}a{color:#036783;font-weight:600} @media(max-width:900px){nav{grid-template-columns:1fr 1fr}main{padding:22px}}@media(max-width:600px){nav,section{grid-template-columns:1fr}}
+</style><main>
+<header><strong>PoolAtlas</strong><small>Daily decisions &nbsp; / &nbsp; V3 liquidity</small></header>
+<h1>How a pool reaches the leaderboard</h1>
+<nav aria-label="Explore each stage">
+<button aria-pressed="false"><span>01 &nbsp; →</span><b>Collect</b>Check new on-chain data against earlier observations.</button>
+<button aria-pressed="false"><span>02 &nbsp; →</span><b>Evaluate</b>Compare seven days of fees with volatility loss for each pool.</button>
+<button aria-pressed="true"><span>03 &nbsp; →</span><b>Verify</b>Match the release files to the archive and publication receipt.</button>
+<button aria-pressed="false"><span>04 &nbsp; ↗</span><b>Review</b>Read the ranking, inspect a pool and compare results with holding.</button>
+</nav>
+<section><article><h2>Historical replay</h2>Reconstruct past decisions from dated inputs. Replays stay separate from the live track record.</article>
+<article><h2>Live record</h2>Count a decision only after a confirmed first publication within its allowed time window.</article></section>
+<aside aria-live="polite"><span id="label">03 · Check the release</span><p id="detail">The ranking, backtest, metrics and explanation share a release ID. Compare it with the data cutoff before reading a result.</p></aside>
+<footer>Explore a stage above or inspect the published data.<a href="https://poolatlas.live/#/rank">Open the leaderboard ↗</a></footer>
+</main>
+<script>
+const label=document.querySelector('#label'),detail=document.querySelector('#detail');
+const details=[
+['01 · Read the source','Sampled prices describe pool state at intervals. Trade candles summarize observed swaps. Keep the two series separate when looking for gaps.'],
+['02 · Read the rule','The ratio describes a past window. Check the fee tier, coverage and available history. Insufficient data is a separate result from staying out.'],
+[label.textContent,detail.textContent],
+['04 · Check the outcome','Compare a settled position with holding the same starting assets over the same period. Unfinished windows stay pending.']
+];
+const steps=document.querySelectorAll('button');steps.forEach((b,i)=>b.onclick=()=>{steps.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));[label.textContent,detail.textContent]=details[i]})
+</script></html>

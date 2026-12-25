@@ -29,7 +29,7 @@ I'm Haoran, a Data Science graduate from Boston University (B.S., minor in Busin
 I build things end to end — data pipelines, ML models, and the interfaces people use to read the results — and I prefer work that can be reproduced and checked.
 
 - **Looking for** — Applied AI / ML Engineering · Embodied AI & Robotics · Data / Analytics Engineering · entry-level Software Engineering
-- **Working on** — [PoolAtlas](https://poolatlas.live/), a bilingual decision tool for comparing V3 liquidity ranges and estimated net returns
+- **Working on** — [PoolAtlas](https://poolatlas.live/), a bilingual dashboard for reviewing daily V3 liquidity decisions against holding the same assets
 - **Based in** — Boston, MA
 - **Off hours** — Trumpet, Grade 10 (Shanghai Conservatory of Music) · HiMCM Second Prize
 
@@ -44,7 +44,7 @@ I build things end to end — data pipelines, ML models, and the interfaces peop
 最近做过的事：在 BU Spark! 为借款人权益组织分析马萨诸塞州法院的医疗信贷催收记录；为一个 3D 建筑重建平台开发前端；在达闼机器人协助灵巧手团队做动作调试和硬件验证。
 
 - 求职方向：AI 应用与机器学习工程、具身智能与机器人、数据分析与分析工程、初级软件工程
-- 正在做：[PoolAtlas](https://poolatlas.live/)，用于比较 V3 流动性区间、预估净收益和持币结果的中英双语决策工具
+- 正在做：[PoolAtlas](https://poolatlas.live/)，每天筛选 V3 流动性池，分别追踪历史回放与上线后发布的判断，并与原样持币比较
 - 现居：波士顿
 - 课余：上海音乐学院小号十级；HiMCM 数学建模竞赛二等奖
 
@@ -52,30 +52,32 @@ I build things end to end — data pipelines, ML models, and the interfaces peop
 
 ## Featured project · PoolAtlas
 
-Should a liquidity provider open a position, how wide should the range be, and what might remain after costs? I built PoolAtlas to compare four range widths and show the result alongside simply holding the assets.
+**Would providing liquidity have beaten holding the same assets?** I built [PoolAtlas](https://poolatlas.live/) to answer that question pool by pool. The daily ranking shows where recent fees covered volatility losses, where the rule would stay out and where data is missing.
 
-[![PoolAtlas homepage with the liquidity pool explorer and range calculator](./assets/entries/poolatlas-home-en.png)](https://poolatlas.live/)
+[![PoolAtlas daily leaderboard with the decision date, data coverage and replay label](./assets/entries/ranking.png)](https://poolatlas.live/#/rank)
 
-[Open PoolAtlas](https://poolatlas.live/) · [Try the calculator](https://poolatlas.live/#/calc) · [Check the latest update](https://poolatlas.live/#/overview)
+*Historical replay · 24 December 2026. The rule signaled “open” for 12 pools and “stay out” for 56. One pool had insufficient data. The default remains “stay out” until live outcomes meet the validation criteria.*
 
-**How the data reaches the calculator**
+[Explore the ranking](https://poolatlas.live/#/rank) · [Review outcomes](https://poolatlas.live/#/back) · [Compare four ranges](https://poolatlas.live/#/calc) · [Check data freshness](https://poolatlas.live/#/overview)
 
-Each day, the pipeline checks new on-chain data against the previous batch before publishing it. If a check fails, the calculator keeps serving the last verified version. Rankings and backtests use separate historical snapshots.
+**How I separate replay from live decisions**
 
-[![PoolAtlas architecture showing the daily data pipeline, version switch and read-only API](./assets/entries/poolatlas-architecture.png)](./assets/entries/poolatlas-architecture.png)
+I built a Python and PostgreSQL pipeline that checks on-chain observations, archives daily decisions and serves a verified release to a bilingual React dashboard. A reconstructed decision stays in the replay history. Only a decision published on time can enter the live record.
 
-[Download the interactive diagram](https://github.com/Willa1m/Willa1m/raw/refs/heads/main/assets/entries/poolatlas-architecture.html) · Open the HTML file in a browser.
+[![Four steps from pool observations to a published decision, separating historical replay from live results](./assets/entries/daily.png)](./assets/entries/daily.png)
+
+[Download the interactive guide](https://github.com/Willa1m/Willa1m/raw/refs/heads/main/assets/entries/daily.html) and open it in a browser to explore each step.
 
 <details>
 <summary>Product walkthrough · 产品演示</summary>
 
-首页支持中英文切换。选一个池子和本金，可以比较四档区间、查看扣费后预计到手多少，再决定是否开仓。
+先看每天哪些池子的手续费覆盖了波动损失，再打开计算器比较四档区间。历史回放和上线后按时发布的判断分开统计。仓位跟踪会拆分手续费、币价变化、无常损失与 Gas，方便核对和原样持币相比差了多少。
 
-[![PoolAtlas’s English walkthrough introduces pools, price ranges and trading fees](./assets/entries/poolatlas-intro.gif)](https://poolatlas.live/)
+[![PoolAtlas walkthrough introducing pools, ranges and trading fees](./assets/entries/poolatlas-intro.gif)](https://poolatlas.live/)
 
 </details>
 
-Across 503 pool-days in a four-week holdout, my model beat a fixed-width strategy by 0.55 percentage points but trailed holding the assets. I kept the holding comparison visible and checked the position tracker’s settlements against a manual ledger for two real positions.
+**Earlier model study.** Across 503 pool-days in a four-week holdout, my earlier model beat a fixed-width strategy by 0.55 percentage points but trailed holding the assets. That finding led me to keep the holding comparison visible. I also checked settlement calculations against a manual ledger for two real positions. The daily rule has its own separate record.
 
 ## 02 · Toolkit
 
